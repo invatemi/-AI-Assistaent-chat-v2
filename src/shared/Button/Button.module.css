@@ -1,0 +1,26 @@
+.button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    transition: all 0.5s ease;
+    color: #475569;
+    cursor: pointer;
+}
+
+.button:hover{
+    background-color: #7670e0;
+}
+
+.button-background{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}

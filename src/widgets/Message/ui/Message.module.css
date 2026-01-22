@@ -1,0 +1,50 @@
+.message-card{
+    display: grid;
+    gap: 15px;
+    grid-template-columns: auto 1fr;
+}
+
+.message-card__wrapper{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100%;
+    height: fit-content;
+    margin: 0;
+    padding: 0;
+}
+
+.message-card__wrapper-date{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+}
+
+.message-card__wrapper-username{
+    margin: 0;
+    padding: 0;
+    color: #000000;
+}
+
+.message-card__wrapper-time{
+    margin: 0;
+    padding: 0;
+    color: #a1a5aa;
+}
+
+.message-card__some-txt{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 12px;
+    color: #333333;
+    background-color: #eeeeee;
+    border: none;
+    border-radius: 12px;
+}
