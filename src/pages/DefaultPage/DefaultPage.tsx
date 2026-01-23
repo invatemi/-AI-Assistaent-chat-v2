@@ -2,6 +2,7 @@ import { FC } from "react";
 import { HeaderSection } from "@/entities";
 import {InputSection} from "@/entities"
 import {ChatSection} from "@/entities"
+import { AsideSection } from "@/entities";
 import style from "./DefaultPage.module.css"
 
 const DefaultPage : FC = () => {
@@ -9,8 +10,11 @@ const DefaultPage : FC = () => {
         <>
             <HeaderSection/>
             <main className={style["main"]}>
-                <ChatSection/>
-                <InputSection/>
+                <AsideSection/>
+                <div className={style["main-card__block"]}>
+                    <ChatSection/>
+                    <InputSection/>
+                </div>
             </main>
         </>
     )

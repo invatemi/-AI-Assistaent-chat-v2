@@ -1,9 +1,5 @@
 .input-block{
-    position: fixed;
-    bottom: 25px;
-    left: 50%;
-    transform: translateX(-50%);
-    background-color: #FFFFFF;
+    
 }
 
 .input-block__wrapper{

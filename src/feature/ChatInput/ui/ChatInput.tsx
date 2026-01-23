@@ -1,8 +1,8 @@
 import { FC, useState } from "react";
 import { Button } from "@/shared/Button";
-import fastening from "@/shared/svg/fastening.svg"
-import arrowUp from "@/shared/svg/arrow-up.svg"
-import microphone from "@/shared/svg/microphone.svg"
+import Fastening from "@/shared/svg/fastening.svg?react"
+import ArrowUp from "@/shared/svg/arrow-up.svg?react"
+import Microphone from "@/shared/svg/microphone.svg?react"
 import { sendMessageToAI } from "../model/chatSlice";
 import { useAppDispatch } from "@/app/store";
 import style from "./ChatInput.module.css"
@@ -34,11 +34,14 @@ const ChatInput : FC =() => {
                    onChange={(e) => setMessage(e.target.value)}
                    onKeyDown={handleKeyDown}/>
 
-            <Button className={style["chat-input__fastening"]} imgOrSvg={fastening}/>
+            <Button className={`${style["chat-input__fastening"]} ${style["chat-input_button-color"]}`} 
+                    imgOrSvg={<Fastening/>}/>
 
             <div className={style["chat-input__tool"]}>
-                <Button imgOrSvg={microphone}/>
-                <Button imgOrSvg={arrowUp}
+                <Button imgOrSvg={<Microphone/>}
+                        className={style["chat-input_button-color"]}/>
+                <Button imgOrSvg={<ArrowUp/>}
+                        className={style["chat-input_button-color"]}
                         onClick={handleSubmit}/>
             </div>
         </div>

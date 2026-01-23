@@ -1,17 +1,29 @@
-import { FC } from "react";
-import style from "./Button.module.css"
+import { FC, ReactNode, MouseEvent } from "react";
+import style from "./Button.module.css";
 
 interface IButtonProps {
-    imgOrSvg : string;
-    alt? : string;
-    className?: string;
-    onClick? : () => void
+  imgOrSvg: string | ReactNode;
+  alt?: string;
+  className?: string;
+  onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
 }
 
-const Button : FC<IButtonProps> = ({imgOrSvg, alt="картинка", className, onClick}) => {
-    return <button  className={`${style["button"]} ${className || ""}`} onClick={onClick}>
-                <img className={style["button-background"]} src={imgOrSvg} alt={alt} />
-            </button>
-}
+const Button: FC<IButtonProps> = ({ imgOrSvg, alt = "картинка", className, onClick }) => {
+  const renderContent = () => {
+    if (typeof imgOrSvg === "string") {
+      return <img className={style["button-background"]} src={imgOrSvg} alt={alt} />;
+    }
+    return imgOrSvg;
+  };
 
-export default Button
+  return (
+    <button
+      className={`${style["button"]} ${className || ""}`}
+      onClick={onClick}
+    >
+      {renderContent()}
+    </button>
+  );
+};
+
+export default Button;
