@@ -1,4 +1,5 @@
 import { FC, ReactNode, MouseEvent } from "react";
+import { useTheme } from "@/feature/header/model/headerContext";
 import style from "./Button.module.css";
 
 interface IButtonProps {
@@ -6,9 +7,13 @@ interface IButtonProps {
   alt?: string;
   className?: string;
   onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
+
 }
 
 const Button: FC<IButtonProps> = ({ imgOrSvg, alt = "картинка", className, onClick }) => {
+
+  const { theme } = useTheme()
+
   const renderContent = () => {
     if (typeof imgOrSvg === "string") {
       return <img className={style["button-background"]} src={imgOrSvg} alt={alt} />;
@@ -18,7 +23,7 @@ const Button: FC<IButtonProps> = ({ imgOrSvg, alt = "картинка", classNam
 
   return (
     <button
-      className={`${style["button"]} ${className || ""}`}
+      className={`${theme === 'light' ? style["button"] : style["button__dark"]} ${className || ""}`}
       onClick={onClick}
     >
       {renderContent()}

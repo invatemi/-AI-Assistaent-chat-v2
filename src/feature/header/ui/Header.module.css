@@ -16,6 +16,15 @@
     padding: 20px;
 }
 
+.header-wrapper__dark{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #475569;
+    margin: 0;
+    padding: 20px;
+}
+
 .header-theme{
     display: flex;
     align-items: center;

@@ -3,3 +3,10 @@
     height: fit-content;
     border-bottom: 1px #8693a5 solid;
 }
+
+.header-dark{
+    width: 100%;
+    height: fit-content;
+    border-bottom: 1px #ffffff solid;
+    background-color: #5e5e5e;
+}

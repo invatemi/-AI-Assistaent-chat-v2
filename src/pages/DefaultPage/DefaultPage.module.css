@@ -7,3 +7,14 @@
   margin: 0;
   box-sizing: border-box;
 }
+
+.main__dark{
+  position: relative;
+  display: grid;
+  grid-template-columns: 450px 1fr;
+  width: 100%;
+  height: fit-content;
+  margin: 0;
+  box-sizing: border-box;
+  background-color: #5e5e5e;
+}

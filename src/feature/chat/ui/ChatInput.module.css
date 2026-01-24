@@ -19,6 +19,18 @@
     outline: none;
 }
 
+.chat-input__field-dark{
+    width: 100%;
+    height: 100%;
+    padding: 21px 112px 21px 56px;
+    margin: 0;
+    border: 1px #94A3B8 solid;
+    border-radius: 35px;
+    outline: none;
+    background-color: #5e5e5e;
+    color: #FFFFFF;
+}
+
 .chat-input__fastening{
     position: absolute;
     top: 50%;

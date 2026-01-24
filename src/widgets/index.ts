@@ -1,2 +1,2 @@
 export {Message} from "./Message"
-export {Header} from "./Header"
+export {Header} from "../feature/header"

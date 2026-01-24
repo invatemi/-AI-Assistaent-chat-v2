@@ -3,6 +3,12 @@
   height: calc(100vh - 280px);
 }
 
+.chat-section__dark{
+  margin-top: 40px;
+  height: calc(100vh - 280px);
+  background-color: #5e5e5e;
+}
+
 .container {
   width: 1440px;
   height: 100%;
@@ -47,6 +53,17 @@
   z-index: 10;
 }
 
+.chat-section__fade-top-dark{
+    position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: linear-gradient(to bottom, #5e5e5e, transparent);
+  pointer-events: none;
+  z-index: 10;
+}
+
 .chat-section__fade-bottom {
   position: absolute;
   bottom: 0;
@@ -54,6 +71,17 @@
   right: 0;
   height: 10px;
   background: linear-gradient(to top, rgba(255, 255, 255, 0.9), transparent);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.chat-section__fade-bottom-dark{
+    position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: linear-gradient(to top, #5e5e5e, transparent);
   pointer-events: none;
   z-index: 10;
 }

@@ -8,6 +8,16 @@
     background-color: #eeeeee;
 }
 
+.aside-card__dark{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 0;
+    padding: 15px;
+    border-right: 1px #8693a5 solid;
+    background-color: #383838;
+}
+
 .aside-card__wrapper{
     display: flex;
     align-items: center;
@@ -17,4 +27,8 @@
 
 .aside-card__txt{
     text-align: center;
+}
+
+.aside-card__txt-dark{
+    color: #FFFFFF;
 }

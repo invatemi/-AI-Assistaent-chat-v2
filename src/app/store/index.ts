@@ -1,6 +1,6 @@
 // src/app/store.ts
 import { configureStore } from '@reduxjs/toolkit';
-import { chatReducer } from '@/feature/ChatInput/model';
+import { chatReducer } from '@/feature/chat/model';
 import { useDispatch } from 'react-redux';
 
 let saveTimeout: ReturnType<typeof setTimeout> | null = null;

@@ -31,6 +31,12 @@
     color: #000000;
 }
 
+.message-card__wrapper-username-dark{
+    margin: 0;
+    padding: 0;
+    color: #FFFFFF;
+}
+
 .message-card__wrapper-time{
     margin: 0;
     padding: 0;
@@ -45,6 +51,18 @@
     padding: 12px;
     color: #333333;
     background-color: #eeeeee;
+    border: none;
+    border-radius: 12px;
+}
+
+.message-card__some-txt-dark{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 12px;
+    color: #FFFFFF;
+    background-color: #475569;
     border: none;
     border-radius: 12px;
 }
