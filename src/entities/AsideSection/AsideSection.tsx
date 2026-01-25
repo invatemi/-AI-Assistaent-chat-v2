@@ -1,5 +1,4 @@
 import { FC } from "react";
-import { useTheme } from "@/feature/header/model/headerContext";
 import { Button } from "@/shared/Button";
 import { AsideChat } from "@/widgets/AsideChat";
 import { useAppDispatch } from "@/app/store";
@@ -10,11 +9,14 @@ import { setActiveChat } from "@/feature/chat/model";
 import Pencil from "@/shared/svg/pencil.svg?react"
 import style from "./AsideSection.module.css";
 
-const AsideSection : FC = () => {
+interface IAsideSectionProps {
+    theme? : 'light' | 'dark'
+}
+
+const AsideSection : FC<IAsideSectionProps> = ({ theme = 'light' }) => {
 
     const dispatch = useAppDispatch();
     const { chatList, activeChatId } = useSelector((state: RootState) => state.chat);
-    const { theme } = useTheme()
 
     const handleNewChat = () => {
          const title = prompt('Название чата:', 'Новый чат')?.trim() || 'Новый чат';
@@ -22,21 +24,22 @@ const AsideSection : FC = () => {
     }
 
     return (
-        <aside className={theme === 'light' ? style["aside-card"] : style["aside-card__dark"]}>
-            <div className={style["aside-card__wrapper"]}>
-                <p className={theme === 'light' ? style["aside-card__txt"] : style["aside-card__txt-dark"]}>Chats</p>
-                <Button imgOrSvg={<Pencil />} onClick={handleNewChat} />
-            </div>
+        <aside className={style.asideCard} data-theme={theme}>
+        <div className={style.asideCardWrapper}>
+            <p className={style.asideCardTitle}>Chats</p>
+            <Button imgOrSvg={<Pencil />} theme={theme} onClick={handleNewChat} />
+        </div>
 
-            {
-                chatList.map(chats => (
-                    <AsideChat key={chats.id}
-                               chatId={chats.id}
-                               title={chats.title}
-                               isActive={chats.id === activeChatId}
-                               onClick={() => dispatch(setActiveChat(chats.id))}/>
-                ))
-            }
+        {chatList.map((chat) => (
+            <AsideChat
+            key={chat.id}
+            chatId={chat.id}
+            title={chat.title}
+            isActive={chat.id === activeChatId}
+            theme={theme}
+            onClick={() => dispatch(setActiveChat(chat.id))}
+            />
+        ))}
         </aside>
     )
 }

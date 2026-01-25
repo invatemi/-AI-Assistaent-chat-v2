@@ -1,19 +1,22 @@
-import { FC, useEffect, useRef } from "react";
-import { RootState } from "@/app/store";
-import { useSelector } from "react-redux";
-import { Message } from "@/widgets";
-import { useTheme } from "@/feature/header/model/headerContext";
-import { Spin } from "antd";
-import style from "./ChatSection.module.css";
+import { FC, useEffect, useRef } from 'react';
+import { useSelector } from 'react-redux';
+import { RootState } from '@/app/store';
+import { Message } from '@/widgets';
+import { Spin } from 'antd';
+import styles from './ChatSection.module.css';
 
-const ChatSection: FC = () => {
-  const { theme } = useTheme()
- const { chats, activeChatId, status } = useSelector((state: RootState) => state.chat);
- const messages = activeChatId ? chats[activeChatId] || [] : [];
+interface IChatSectionProps {
+  theme?: 'light' | 'dark';
+}
+
+const ChatSection: FC<IChatSectionProps> = ({ theme = 'light' }) => {
+  const { chats, activeChatId, status } = useSelector((state: RootState) => state.chat);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const messages = activeChatId ? chats[activeChatId] || [] : [];
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
   useEffect(() => {
@@ -21,27 +24,27 @@ const ChatSection: FC = () => {
   }, [messages, status]);
 
   return (
-    <div className={theme === 'light' ? style["chat-section"] : style["chat-section__dark"]}>
-      <div className={style["container"]}>
-        <div className={style["chat-section__scroller"]}>
-          <div className={style["chat-section__wrapper"]} id="chat-wrapper">
+    <div className={styles.chatSection} data-theme={theme}>
+      <div className={styles.container}>
+        <div className={styles.scroller}>
+          <div className={styles.wrapper} id="chat-wrapper">
             {messages.map((msg) => (
-              <Message key={msg.id} message={msg} />
+              <Message key={msg.id} message={msg} theme={theme} />
             ))}
-            {status === "loading" && (
-              <div className={style["chat-section__loading"]}>
+            {status === 'loading' && (
+              <div className={styles.loadingIndicator}>
                 <Spin size="small" />
               </div>
             )}
             <div ref={messagesEndRef} />
           </div>
 
-          <div className={theme === 'light' ? style["chat-section__fade-top"] : style["chat-section__fade-top-dark"]} />
-          <div className={theme === 'light' ? style["chat-section__fade-bottom"] : style["chat-section__fade-bottom-dark"]} />
+          <div className={styles.fadeTop} />
+          <div className={styles.fadeBottom} />
         </div>
       </div>
     </div>
   );
 };
 
-export default ChatSection;
+export default ChatSection

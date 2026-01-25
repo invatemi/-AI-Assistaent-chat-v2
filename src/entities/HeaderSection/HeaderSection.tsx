@@ -1,17 +1,17 @@
-import { FC } from "react";
-import { useTheme } from "@/feature/header/model/headerContext";
-import { Header } from "@/widgets";
-import style from "./HeaderSection.module.css"
+import { FC } from 'react';
+import { Header } from '@/widgets';
+import styles from './HeaderSection.module.css';
 
-const HeaderSection : FC = () => {
-
-    const {theme} = useTheme()
-
-    return (
-        <header className={theme === 'light' ? style["header"] : style["header-dark"]}>
-            <Header/>
-        </header>
-    )
+interface IHeaderSectionProps {
+  theme?: 'light' | 'dark';
 }
+
+const HeaderSection: FC<IHeaderSectionProps> = ({ theme = 'light' }) => {
+  return (
+    <header className={styles.header} data-theme={theme}>
+      <Header theme={theme} />
+    </header>
+  );
+};
 
 export default HeaderSection

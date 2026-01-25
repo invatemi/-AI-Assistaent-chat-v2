@@ -1,18 +1,16 @@
 import { FC, ReactNode, MouseEvent } from "react";
-import { useTheme } from "@/feature/header/model/headerContext";
 import style from "./Button.module.css";
 
 interface IButtonProps {
   imgOrSvg: string | ReactNode;
   alt?: string;
   className?: string;
+  theme?  : 'light' | 'dark';
   onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
 
 }
 
-const Button: FC<IButtonProps> = ({ imgOrSvg, alt = "картинка", className, onClick }) => {
-
-  const { theme } = useTheme()
+const Button: FC<IButtonProps> = ({ imgOrSvg, alt = "картинка", className, theme, onClick }) => {
 
   const renderContent = () => {
     if (typeof imgOrSvg === "string") {

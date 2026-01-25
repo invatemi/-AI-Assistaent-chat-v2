@@ -12,12 +12,12 @@ const DefaultPage : FC = () => {
 
     return (
         <>
-            <HeaderSection/>
+            <HeaderSection theme={theme}/>
             <main className={theme === 'light' ? style["main"] : style["main__dark"]}>
-                <AsideSection/>
+                <AsideSection theme={theme}/>
                 <div className={style["main-card__block"]}>
-                    <ChatSection/>
-                    <InputSection/>
+                    <ChatSection theme={theme}/>
+                    <InputSection theme={theme}/>
                 </div>
             </main>
         </>

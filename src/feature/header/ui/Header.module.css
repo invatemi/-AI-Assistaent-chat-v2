@@ -1,44 +1,22 @@
-*{
-    box-sizing: border-box;
+* {
+  box-sizing: border-box;
 }
 
-.header{
-    width: 100%;
-    height: fit-content;
-    border-bottom: 1px #475569 solid;
+.headerWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 20px;
+  border-bottom: 1px solid #475569;
 }
 
-.header-wrapper{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin: 0;
-    padding: 20px;
-}
-
-.header-wrapper__dark{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background-color: #475569;
-    margin: 0;
-    padding: 20px;
-}
-
-.header-theme{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0;
-    padding: 0;
-    gap: 8px;
-}
-
-.header-settings{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin: 0;
-    padding: 0;
+.themeSwitcher,
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  gap: 8px;
 }

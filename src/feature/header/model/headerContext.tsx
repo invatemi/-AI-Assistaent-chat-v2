@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, FC, ReactNode } from "react";
+import { createContext, useContext, useState, FC, ReactNode, useEffect } from "react";
 import { Theme, DEFAULT_THEME } from "../lib";
 
 interface ThemeContextProps {
@@ -9,11 +9,24 @@ interface ThemeContextProps {
 const ThemeContext = createContext<ThemeContextProps | undefined>(undefined);
 
 export const ThemeProvider: FC<{ children: ReactNode }> = ({ children }) => {
-  const [theme, setTheme] = useState<Theme>(DEFAULT_THEME);
 
-    const toggleTheme = () => {
+  const getInitialTheme = (): Theme => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('app-theme');
+      if (saved === 'light' || saved === 'dark') return saved;
+    }
+    return DEFAULT_THEME;
+  };
+
+  const [theme, setTheme] = useState<Theme>(getInitialTheme());
+
+  useEffect(()=> {
+    localStorage.setItem('app-theme', theme)
+  }, [theme])
+
+  const toggleTheme = () => {
     setTheme(prev => prev === 'light' ? 'dark' : 'light');
-    };
+  };
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>

@@ -1,11 +1,10 @@
-.chat-section {
+.chatSection {
   margin-top: 40px;
-  height: calc(100vh - 280px);
+  height: calc(100vh - 260px);
+  background-color: #fff;
 }
 
-.chat-section__dark{
-  margin-top: 40px;
-  height: calc(100vh - 280px);
+.chatSection[data-theme='dark'] {
   background-color: #5e5e5e;
 }
 
@@ -15,7 +14,7 @@
   margin: 0 auto;
 }
 
-.chat-section__scroller {
+.scroller {
   position: relative;
   width: 100%;
   height: 100%;
@@ -23,7 +22,7 @@
   overflow: hidden;
 }
 
-.chat-section__wrapper {
+.wrapper {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -38,11 +37,11 @@
   scrollbar-width: none;
 }
 
-.chat-section__wrapper::-webkit-scrollbar {
+.wrapper::-webkit-scrollbar {
   display: none;
 }
 
-.chat-section__fade-top {
+.fadeTop {
   position: absolute;
   top: 0;
   left: 0;
@@ -53,18 +52,11 @@
   z-index: 10;
 }
 
-.chat-section__fade-top-dark{
-    position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 40px;
+.chatSection[data-theme='dark'] .fadeTop {
   background: linear-gradient(to bottom, #5e5e5e, transparent);
-  pointer-events: none;
-  z-index: 10;
 }
 
-.chat-section__fade-bottom {
+.fadeBottom {
   position: absolute;
   bottom: 0;
   left: 0;
@@ -75,13 +67,12 @@
   z-index: 10;
 }
 
-.chat-section__fade-bottom-dark{
-    position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 10px;
+.chatSection[data-theme='dark'] .fadeBottom {
   background: linear-gradient(to top, #5e5e5e, transparent);
-  pointer-events: none;
-  z-index: 10;
+}
+
+.loadingIndicator {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0;
 }
